@@ -2,6 +2,7 @@
 const taskInput = document.getElementById("task-input");
 const addBtn = document.getElementById("add-btn");
 const taskList = document.getElementById("task-list");
+const clearAll = document.getElementById("clear-btn");
 
 // add task
 addBtn.addEventListener("click", () => {
@@ -25,7 +26,7 @@ addBtn.addEventListener("click", () => {
 
     // create delete button
     const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
+    deleteBtn.textContent = "X";
     deleteBtn.classList.add("delete-btn");
     li.appendChild(deleteBtn);
 
@@ -45,6 +46,11 @@ addBtn.addEventListener("click", () => {
         li.remove();
     });
 });
+
+// For Clear ALl
+clearAll.addEventListener ('click', () => {
+    taskList.innerHTML = "";
+})
 
 // Allowing ENTER key to add task
 taskInput.addEventListener ("keypress", (e) => {
